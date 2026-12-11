@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: chem_ege_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: chem_ege_academy
+      POSTGRES_USER: chem_user
+      POSTGRES_PASSWORD: chem_secure_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - chem_pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chem_user -d chem_ege_academy"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    container_name: chem_ege_web
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://chem_user:chem_secure_password@postgres:5432/chem_ege_academy
+      DB_ENCRYPTION_KEY: ${DB_ENCRYPTION_KEY}
+      DB_BLIND_INDEX_KEY: ${DB_BLIND_INDEX_KEY}
+      SESSION_SECRET: ${SESSION_SECRET}
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+
+volumes:
+  chem_pgdata:

@@ -1,0 +1,33 @@
+{
+  "name": "chem-ege-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Интерактивная образовательная платформа для подготовки к ЕГЭ по химии от базы (8 класс) до 100 баллов с банком ФИПИ, пошаговым разбором, анимациями химических процессов и зашифрованной БД PostgreSQL.",
+  "scripts": {
+    "dev": "next dev --turbopack --port 3000",
+    "build": "next build --turbopack",
+    "start": "next start --port 3000",
+    "lint": "next lint",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "test:crypto": "tsx scripts/test-encryption.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "next": "^15.5.29",
+    "pg": "^8.13.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "dotenv": "^16.4.7",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

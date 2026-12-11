@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+
+# Environment & Secrets (NEVER commit encryption keys!)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs & OS
+*.log
+.DS_Store
+*.tsbuildinfo
+
+# Textbooks / PDFs
+*.pdf
